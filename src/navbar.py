@@ -1,4 +1,5 @@
-from browser import html
+import json
+from browser import ajax, html
 
 def create():
     navbar = html.DIV(Id="navbar", Class="navbar")
@@ -16,17 +17,18 @@ def create():
     navbar <= toggle
 
     links_box = html.DIV(Id="nav-links", Class="nav-links")
-    links = [
-        ("Home", "#home"),
-        ("Sobre", "#sobre"),
-        ("Eventos", "#eventos"),
-        ("Recursos", "#recursos"),
-        ("Contacto", "#contacto"),
-        ("Conduta", "coc.html")
-    ]
 
-    for nome, href in links:
-        links_box <= html.A(nome, href=href, Class="nav-link")
+    def fill_links(req):
+        if req.status != 200:
+            return
+        for item in json.loads(req.text):
+            kwargs = {"href": item["href"], "Class": "nav-link"}
+            if item.get("external"):
+                kwargs["target"] = "_blank"
+                kwargs["rel"] = "noopener noreferrer"
+            links_box <= html.A(item["label"], **kwargs)
+
+    ajax.get("data/nav.json", oncomplete=fill_links)
 
     navbar <= links_box
     return navbar

@@ -1,0 +1,31 @@
+[
+  {
+    "label": "Home",
+    "href": "#home"
+  },
+  {
+    "label": "Sobre",
+    "href": "#sobre"
+  },
+  {
+    "label": "Eventos",
+    "href": "#eventos"
+  },
+  {
+    "label": "Recursos",
+    "href": "#recursos"
+  },
+  {
+    "label": "Contacto",
+    "href": "#contacto"
+  },
+  {
+    "label": "Conduta",
+    "href": "coc.html"
+  },
+  {
+    "label": "Blog",
+    "href": "https://blog.pythonmozambique.tech",
+    "external": true
+  }
+]
